@@ -46,8 +46,24 @@ void solve()
         cin >> a[i];
     for (int i = 0; i < n; i++)
         cin >> b[i];
-    dp.assign(n, vector<int>(3, -1));
-    cout << helper(0, 0, n, a, b) << endl;
+    dp.assign(n + 1, vector<int>(3, 0));
+
+    // Tabulation
+    for (int i = 1; i <= n; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            int nottake = dp[i - 1][j];
+            int take = 0;
+            if (j != 1)
+                take = a[i - 1] + dp[i - 1][1];
+            if (j != 2)
+                take = b[i - 1] + dp[i - 1][2];
+
+            dp[i][j] = max(take, nottake);
+        }
+    }
+    cout << max({dp[n][0], dp[n][1], dp[n][2]}) << endl;
 }
 
 int32_t main()
